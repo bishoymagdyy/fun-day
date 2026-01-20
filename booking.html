@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE LAST DANCE FUNDAY - Booking</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul class="nav-links nav-left">
+                <li><a href="index.html">Home</a></li>
+            </ul>
+            <div class="logo">THE LAST DANCE</div>
+            <ul class="nav-links nav-right">
+                <li><a href="booking.html">Book Now</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="booking-section">
+            <div class="container">
+                <h1>Book Your FunDay Experience</h1>
+                <p class="booking-subtitle">Fill out the form below to reserve your spot</p>
+                
+                <form id="bookingForm" class="booking-form" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name" pattern="[A-Za-z\s]{2,}" title="Please enter a valid name (letters and spaces only, minimum 2 characters)">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required placeholder="your.email@example.com" pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" title="Please enter a valid email address">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number (Egypt) *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="01XXXXXXXXX" pattern="^01[0125][0-9]{8}$" title="Please enter a valid Egyptian phone number (11 digits starting with 01, e.g., 01234567890)" maxlength="11">
+                        <small class="file-hint">Enter your Egyptian mobile number (e.g., 01234567890)</small>
+                    </div>
+
+                    <div class="payment-info">
+                        <h3>Payment Information</h3>
+                        <div class="payment-details">
+                            <div class="payment-method">
+                                <span class="payment-label">Instapay Number:</span>
+                                <span class="payment-number">01126603933</span>
+                                <button type="button" class="btn-copy" onclick="copyPaymentNumber()">Copy</button>
+                            </div>
+                            <p class="payment-note">Please send your payment to the Instapay number above and upload the payment receipt below.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="paymentPhoto">Payment Photo *</label>
+                        <input type="file" id="paymentPhoto" name="paymentPhoto" accept="image/*" required>
+                        <small class="file-hint">Please upload a photo of your payment receipt (JPG, PNG, or GIF)</small>
+                        <div id="photoPreview" class="photo-preview" style="display:none;">
+                            <img id="previewImage" src="" alt="Preview">
+                            <button type="button" id="removePhoto" class="btn-remove">Remove Photo</button>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary btn-large" id="submitBtn">Submit Booking</button>
+                        <button type="reset" class="btn-secondary" id="resetBtn">Reset Form</button>
+                    </div>
+                </form>
+                <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+            </div>
+        </section>
+    </main>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        function copyPaymentNumber() {
+            const paymentNumber = '01126603933';
+            navigator.clipboard.writeText(paymentNumber).then(function() {
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = 'Copied!';
+                btn.style.background = 'var(--neon-green)';
+                setTimeout(function() {
+                    btn.textContent = originalText;
+                    btn.style.background = '';
+                }, 2000);
+            }).catch(function(err) {
+                alert('Failed to copy. Please copy manually: ' + paymentNumber);
+            });
+        }
+    </script>
+</body>
+</html>

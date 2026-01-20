@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Google Form Field IDs</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        iframe {
+            width: 100%;
+            height: 600px;
+            border: 2px solid #ccc;
+            margin: 20px 0;
+        }
+        button {
+            background: #4a90e2;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #357abd;
+        }
+        #results {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f5f5f5;
+            border-radius: 5px;
+        }
+        pre {
+            background: white;
+            padding: 10px;
+            border-radius: 3px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Google Form Field ID Extractor</h1>
+    <p>This tool will help you find the field IDs from your Google Form.</p>
+    
+    <iframe 
+        id="formFrame"
+        src="https://docs.google.com/forms/d/e/1FAIpQLScf6-328NRLQGEtjBIA359VSdAA9K3gj5j2s8UEPAkLlg899A/viewform?embedded=true">
+    </iframe>
+    
+    <button onclick="extractFieldIds()">Extract Field IDs</button>
+    
+    <div id="results" style="display:none;">
+        <h2>Field IDs Found:</h2>
+        <pre id="fieldIds"></pre>
+        <p><strong>Instructions:</strong> Copy these field IDs and update the <code>name</code> attributes in booking.html to match these IDs.</p>
+    </div>
+
+    <script>
+        function extractFieldIds() {
+            try {
+                const iframe = document.getElementById('formFrame');
+                const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+                
+                const inputs = iframeDoc.querySelectorAll('input, select, textarea');
+                const fieldIds = {};
+                
+                inputs.forEach(input => {
+                    if (input.name && input.name.startsWith('entry.')) {
+                        const label = iframeDoc.querySelector(`label[for="${input.id}"]`) || 
+                                     input.closest('.freebirdFormviewerComponentsQuestionBaseRoot')?.querySelector('.exportItemTitle');
+                        const labelText = label ? label.textContent.trim() : 'Unknown Field';
+                        fieldIds[input.name] = {
+                            id: input.name,
+                            type: input.type || input.tagName.toLowerCase(),
+                            label: labelText
+                        };
+                    }
+                });
+                
+                if (Object.keys(fieldIds).length === 0) {
+                    alert('Could not extract field IDs. This might be due to cross-origin restrictions. Please use the manual method described in EMAILJS_SETUP.md');
+                    return;
+                }
+                
+                let output = 'Field IDs found:\n\n';
+                Object.values(fieldIds).forEach(field => {
+                    output += `${field.label}: ${field.id} (${field.type})\n`;
+                });
+                
+                document.getElementById('fieldIds').textContent = output;
+                document.getElementById('results').style.display = 'block';
+            } catch (error) {
+                alert('Error: ' + error.message + '\n\nDue to browser security, you may need to use the manual method:\n1. Open your Google Form\n2. Right-click and Inspect\n3. Click on each field to find its entry ID');
+                console.error(error);
+            }
+        }
+    </script>
+</body>
+</html>
